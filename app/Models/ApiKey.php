@@ -21,6 +21,10 @@ class ApiKey extends Model
         'key',
     ];
 
+    protected $hidden = [
+        'key',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

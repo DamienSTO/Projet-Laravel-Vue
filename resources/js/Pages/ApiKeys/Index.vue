@@ -16,6 +16,10 @@
 
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+             <div v-if="newKey" class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+             Voici votre nouvelle clé API, copiez-la maintenant, elle ne sera plus affichée :
+             <div class="font-mono font-bold break-all mt-2">{{ newKey }}</div>
+             </div>
                 <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
                     <div v-if="apiKeys.length === 0" class="text-gray-500">
                         Aucune clé API
@@ -25,8 +29,7 @@
                         :key="apiKey.uuid"
                         class="mb-2"
                     >
-                        {{ apiKey.name }} -
-                        <span class="font-mono">{{ apiKey.key }}</span> -
+                        {{ apiKey.name }} - 
                         créée le {{ new Date(apiKey.created_at).toLocaleDateString() }} -
                         <Link
                             :href="route('api-keys.edit', { api_key: apiKey.uuid })"
@@ -57,6 +60,7 @@
         name: 'Index',
         props: {
             apiKeys: Array,
+            newKey: String,
         },
         components: {
             AppLayout,
